@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Control Operativo | Más con Menos</title>
+
+  <!-- Configuración PWA y Pantalla Completa iOS / Android -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0D0F12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Control MCM">
+
+  <!-- Ícono Corporativo Más con Menos (+ c -) en SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230D0F12'/%3E%3Crect x='16' y='16' width='480' height='480' rx='96' fill='none' stroke='%23D4AF37' stroke-width='16'/%3E%3Ccircle cx='136' cy='256' r='54' fill='%23C8102E'/%3E%3Cpath d='M136 226v60M106 256h60' stroke='%23FFFFFF' stroke-width='16' stroke-linecap='round'/%3E%3Ctext x='256' y='284' font-family='Arial, sans-serif' font-weight='900' font-size='110' fill='%23FFFFFF' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='376' cy='256' r='54' fill='%23C8102E'/%3E%3Cpath d='M346 256h60' stroke='%23FFFFFF' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230D0F12'/%3E%3Ccircle cx='136' cy='256' r='54' fill='%23C8102E'/%3E%3Cpath d='M136 226v60M106 256h60' stroke='%23FFFFFF' stroke-width='16' stroke-linecap='round'/%3E%3Ctext x='256' y='284' font-family='Arial, sans-serif' font-weight='900' font-size='110' fill='%23FFFFFF' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='376' cy='256' r='54' fill='%23C8102E'/%3E%3Cpath d='M346 256h60' stroke='%23FFFFFF' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: #0D0F12;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #loader-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #0D0F12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: opacity 0.35s ease;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #181B20;
+      border: 2px solid #D4AF37;
+      padding: 12px 24px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot-crimson {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #C8102E;
+      color: #FFFFFF;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .brand-c {
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 22px;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid #2A2E35;
+      border-top-color: #D4AF37;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+    .loader-title {
+      color: #F3C64F;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .loader-sub {
+      color: #9CA3AF;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    #app-frame {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background-color: #F8F9FA;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader-screen">
+    <div class="brand-pill">
+      <span class="dot-crimson">+</span>
+      <span class="brand-c">C</span>
+      <span class="dot-crimson">−</span>
+    </div>
+    <div class="spinner"></div>
+    <div class="loader-title">Más con Menos</div>
+    <div class="loader-sub">Iniciando Control Operativo...</div>
+  </div>
+
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbxy1aylMmHK869Hgps7U9Ol_4FKq5G6JvMUOc9vbcqGENJeYGqVp1c5QMhGZ-ck5V0/exec"
+    allow="geolocation; camera; microphone; clipboard-read; clipboard-write"
+    onload="ocultarLoader()">
+  </iframe>
+
+  <script>
+    function ocultarLoader() {
+      var loader = document.getElementById("loader-screen");
+      if (loader) {
+        loader.style.opacity = "0";
+        setTimeout(function() {
+          loader.style.display = "none";
+        }, 350);
+      }
+    }
+
+    // Respaldo por si onload tarda en disparar en conexiones móviles lentas
+    setTimeout(ocultarLoader, 4500);
+
+    // Registro de Service Worker para habilitar instalación PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js").catch(function(err) {
+          console.log("SW aviso:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
